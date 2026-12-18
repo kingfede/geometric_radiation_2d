@@ -2,7 +2,7 @@
 
 Simulations illustrating the two-dimensional part (Section 13, Theorem D) of
 
-> F. Ferri, *Geometric radiation: polarization of singularities for the linearized Ricci and scalar curvature equations* (preprint).
+> F. Ferri, [*Geometric radiation: polarization of singularities for the linearized Ricci and scalar curvature equations*](https://github.com/kingfede/geomrad) (preprint).
 
 The paper studies where, and in which tensorial directions, a solution of the linearized Ricci equation $\mathrm{Ric}'(g)u = f$ can be singular. In dimension two the answer is especially clean, and depends sharply on the signature of $g$:
 
