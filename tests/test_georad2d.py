@@ -100,3 +100,36 @@ def test_null_geodesics_are_null_and_match_de_sitter():
     eta = lambda tt: 2 * np.arctan(np.tanh(tt / 2))
     for tg, xg in light_cone(ds, 0.5, 0.0, 2.0):
         assert np.allclose(np.abs(xg), eta(tg) - eta(0.5), atol=1e-7)
+
+
+# ---- the hyperboloid animation (scripts/de_sitter.py)
+def _de_sitter():
+    import importlib.util, pathlib
+    path = pathlib.Path(__file__).resolve().parents[1] / "scripts" / "de_sitter.py"
+    spec = importlib.util.spec_from_file_location("de_sitter", path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_de_sitter_symbolic():
+    import sympy as sp
+    out = _de_sitter().symbolic_checks()
+    assert out["R"] == 2
+    for key, val in out.items():
+        if key != "R":
+            assert sp.simplify(val) == 0 or val == sp.zeros(2, 2), key
+
+
+def test_de_sitter_fronts_on_light_rays():
+    import numpy as np
+    DS = _de_sitter()
+    phi = np.linspace(0, 2 * np.pi, 512, endpoint=False) - np.pi
+    etas = np.linspace(-1.3, 1.3, 131)
+    w0 = DS.initial_profile(phi)
+    for mass in (False, True):
+        w = DS.solve(w0, etas, mass, eta_start=-1.1)
+        fr = DS.track_fronts(phi, etas, w, eta_start=-1.1, cutoff=20)
+        ok = fr[:, 0] < np.pi - 0.3
+        err = np.maximum(np.abs(fr[ok, 1] - fr[ok, 0]), np.abs(fr[ok, 2] + fr[ok, 0]))
+        assert err.max() < 1.5 * (phi[1] - phi[0])

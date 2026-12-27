@@ -15,6 +15,16 @@ There are no gravitational waves in dimension two: the space of physical polariz
 
 *A localized trace-free source $f_1$ in two-dimensional de Sitter space. Left: $u_0$ in the $(x,t)$ plane, revealed as time goes on; dashed: the null geodesics tangent to the source disc, computed independently. Right: the profile $u_0(t,\cdot)$.*
 
+## The same waves on the hyperboloid: Ric' against R'
+
+![de Sitter in 3D](figures/de_sitter_waves.gif)
+
+$dS_2$ is the hyperboloid $x^2+y^2-z^2=1$ in Minkowski space $\mathbb R^{2,1}$, with $(x,y,z) = (\cosh t\cos\varphi, \cosh t\sin\varphi, \sinh t)$; its null geodesics are the two families of straight lines lying on it (dashed). By (13.1), with $R = 2$, $\mathrm{Ric}'(g)u = 0$ forces $u = wg$ with $\Box_g w = 0$: in dimension two **every** solution of the homogeneous linearized Ricci equation is a conformal wave, polarized along $g$. For comparison, the right panel solves $R'(g)(wg) = 0$ (Example 10.1), that is $\Box_g w + 2w = 0$.
+
+*The same data, a spike with a cusp $\lvert\varphi\rvert^{0.6}$ at its tip, given at $t=-1.43$. Left, $\mathrm{Ric}'$: the singularity splits and runs along the two straight lines through the initial point, leaving nothing behind ($\max\lvert w\rvert = 0.006$ well inside the cone at $t = 1.67$, against 1 initially). Right, $R'$: same front on the same lines, but the term $2w$ fills the light cone with a growing wake ($\max\lvert w\rvert \approx 7$). On both sides the singular point stays within 0.62 grid steps of the light rays. Each circle $t = \text{const}$ is coloured by $w$ divided by its maximum.*
+
+Numerics (`scripts/de_sitter.py`): Fourier modes in $\varphi$ (1024) and conformal time $\eta = \arctan\sinh t$, in which $g = \sec^2\eta\,(-d\eta^2+d\varphi^2)$; the massless equation is solved exactly, the other by RK4 in $\eta$ (step halving changes it by $3\cdot10^{-4}$). $R = 2$, $\mathrm{Ric} = g$, the form of $\Box_g$ in conformal time and (13.1) for an arbitrary $u$ are checked symbolically.
+
 ## The equations
 
 For $n=2$, $\mathrm{Ric}(g) = \tfrac12 R(g)\,g$ and (13.1) $\mathrm{Ric}'(g)u = \tfrac12\big((R'(g)u)\,g + R(g)\,u\big)$. Writing $u = u_0 g + u_1$, $f = f_0 g + f_1$ with $u_1, f_1$ trace free, $\mathrm{Ric}'(g)u = f$ with $R(g)\neq 0$ is equivalent to
@@ -78,6 +88,7 @@ pip install -r requirements.txt
 pytest -q                          # ~15 s
 python scripts/run_all.py          # ~2 min, results in data/
 python scripts/make_figures.py     # figures/ from data/
+python scripts/de_sitter.py        # the hyperboloid animation, ~2 min
 ```
 
 ## Layout
@@ -89,7 +100,7 @@ georad2d/
   solvers.py       wave solver (Lorentzian) and elliptic solver (Riemannian) for (13.2)
   experiments.py   the experiments, save/load
   plotting.py      figures and animations
-scripts/           run_all.py, make_figures.py
+scripts/           run_all.py, make_figures.py, de_sitter.py (hyperboloid animation)
 tests/             conventions, identity (13.1), exact solutions, convergence
 figures/           the figures shown here
 ```
